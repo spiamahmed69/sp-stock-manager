@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="HESccmGz8hg_dftwj8ynqnFY2fNZpJ9VfKGwo3sAfIE">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Stock Manager — Track Products, Low Stock &amp; Profit in Taka | SP Stock Manager — SP Siam Ahmed Project</title>
+<meta name="description" content="Manage your shop stock in the browser: add products, record stock in and out, get low-stock alerts and see buy value, sell value and profit in Taka. An SP Siam Ahmed project.">
+<link rel="canonical" href="https://spiamahmed69.github.io/sp-stock-manager/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SP Siam Ahmed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Stock Manager — Track Products, Low Stock &amp; Profit in Taka | SP Stock Manager — SP Siam Ahmed Project">
+<meta property="og:description" content="Track products, stock in and out, low-stock alerts and profit in Bangladeshi Taka — free, in your browser, nothing uploaded. A Nlith Agency project.">
+<meta property="og:url" content="https://spiamahmed69.github.io/sp-stock-manager/">
+<meta property="og:image" content="https://spiamahmed69.github.io/sp-stock-manager/favicon.svg">
+<meta property="og:site_name" content="SP Stock Manager">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Stock Manager | SP Stock Manager">
+<meta name="twitter:description" content="Track products, low stock and profit in Taka — free in your browser, no sign-up, no upload.">
+<meta name="theme-color" content="#1f2a37">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SP Stock Manager","url":"https://spiamahmed69.github.io/sp-stock-manager/","description":"A free in-browser stock manager for small shops: add products, record stock in and out, get low-stock alerts, and see buy value, sell value and potential profit in Bangladeshi Taka. Data stays in the browser.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"author":{"@type":"Person","name":"SP Siam Ahmed","jobTitle":"Full Stack Web Developer","worksFor":{"@type":"Organization","name":"Nlith Agency","url":"https://nlith-agency.netlify.app/"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spiamahmed69.github.io/sp-stock-manager/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the stock manager</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span><b>SP Stock Manager</b><span>Products · Stock · Profit in Taka</span></span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html" aria-current="page">Stock manager</a><a href="features.html">Features</a><a href="how-to.html">How to use</a><a href="faq.html">FAQ</a><a href="developer.html">Developer</a>
+</nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="hero-grid"><div>
+<p class="eyebrow">Business tools · A Nlith Agency project</p>
+<h1>Know exactly what is on your shelves</h1>
+<p class="lead">Add your products, record every stock in and stock out, and see at a glance what is running low and how much profit your stock could make — in Taka, in your browser, with nothing uploaded anywhere.</p>
+</div><div class="hero-card" aria-label="About this tool">
+<svg viewBox="0 0 24 24" fill="none" stroke="#ffb48a" stroke-width="1.6" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+<div><p><strong>Free, no sign-up.</strong></p><p>Your stock data is saved only in this browser (localStorage). No account, no server, no upload.</p><span class="tag">Taka · CSV · Print</span></div>
+</div></div></div></section>
+
+<div class="wrap">
+<div class="notice" id="notice" role="status" hidden></div>
+<div class="print-only"><h1>SP Stock Manager — Stock Report</h1><p>Generated on <span id="printDate"></span> · spiamahmed69.github.io/sp-stock-manager/</p></div>
+
+<section aria-labelledby="dash-h">
+<h2 id="dash-h" class="kicker">Dashboard</h2>
+<div class="stats">
+<div class="stat"><span>Total products</span><b id="statProducts">0</b><small>Different items in your list</small></div>
+<div class="stat"><span>Total units</span><b id="statUnits">0</b><small>Pieces across all products</small></div>
+<div class="stat orange"><span>Buy value</span><b id="statBuy">৳0</b><small>What your stock cost you</small></div>
+<div class="stat"><span>Sell value</span><b id="statSell">৳0</b><small>What it sells for at full price</small></div>
+<div class="stat green"><span>Potential profit</span><b id="statProfit">৳0</b><small>Sell value minus buy value</small></div>
+<div class="stat"><span>Low-stock items</span><b id="statLow">0</b><small>At or below their threshold</small></div>
+</div>
+<p class="formula">How the numbers are worked out: <code>Buy value = buy price × quantity</code> · <code>Sell value = sell price × quantity</code> · <code>Potential profit = sell value − buy value</code>. Every figure is computed live from your own products — nothing is made up.</p>
+</section>
+
+<div class="notice warn" id="sampleBanner" hidden>Sample data is loaded — the products marked “Sample” are examples only. Remove them with the “Remove sample data” button below, or delete them one by one from the table.</div>
+
+<div class="app-grid">
+<div>
+<section class="panel" aria-labelledby="formTitle">
+<h2 id="formTitle">Add a product</h2>
+<p class="sub">All prices are in Bangladeshi Taka (৳). Fields marked with * are required.</p>
+<form id="productForm" novalidate>
+<input type="hidden" id="editId" value="">
+<p class="field-error" id="formError" hidden></p>
+<label for="fName">Product name *</label>
+<input type="text" id="fName" maxlength="80" placeholder="e.g. Notebook A5 (ruled)" autocomplete="off" required>
+<label for="fSku">SKU *</label>
+<input type="text" id="fSku" maxlength="30" placeholder="e.g. SP-482913" autocomplete="off" required>
+<p class="hint">A SKU is a short code that identifies the product. Use the button to make one.</p>
+<div class="btn-row"><button type="button" class="btn ghost small" id="genSkuBtn">Generate SKU</button></div>
+<label for="fCategory">Category</label>
+<input type="text" id="fCategory" maxlength="40" list="categoryList" placeholder="e.g. Stationery, Grocery, Electronics" autocomplete="off">
+<datalist id="categoryList"></datalist>
+<div class="form-grid">
+<div><label for="fBuy">Buy price (৳) *</label><input type="number" id="fBuy" min="0" step="0.01" inputmode="decimal" placeholder="0" required></div>
+<div><label for="fSell">Sell price (৳) *</label><input type="number" id="fSell" min="0" step="0.01" inputmode="decimal" placeholder="0" required></div>
+<div><label for="fQty">Quantity in stock *</label><input type="number" id="fQty" min="0" step="1" inputmode="numeric" placeholder="0" required></div>
+<div><label for="fThreshold">Low-stock threshold</label><input type="number" id="fThreshold" min="0" step="1" inputmode="numeric" placeholder="5"><p class="hint">Alert when stock falls to this number.</p></div>
+</div>
+<label for="fSupplier">Supplier (optional)</label>
+<input type="text" id="fSupplier" maxlength="80" placeholder="e.g. Dhaka Wholesale Market" autocomplete="off">
+<div class="btn-row">
+<button type="submit" class="btn" id="submitBtn">Add product</button>
+<button type="button" class="btn ghost" id="cancelEditBtn" hidden>Cancel edit</button>
+</div>
+</form>
+</section>
+</div>
+
+<div class="stack">
+<section class="panel" aria-labelledby="low-h">
+<h2 id="low-h">Low-stock alerts</h2>
+<p class="sub">Products at or below the threshold you set for them.</p>
+<div id="lowStockBox"><p class="muted">No low-stock items right now.</p></div>
+</section>
+
+<section class="panel" aria-labelledby="move-h">
+<h2 id="move-h">Record stock in / out</h2>
+<p class="sub">Stock out can never take a product below zero — the tool will stop you and say how many are left.</p>
+<form id="movementForm" novalidate>
+<p class="field-error" id="moveError" hidden></p>
+<label for="mProduct">Product</label>
+<select id="mProduct"></select>
+<div class="form-grid">
+<div><label for="mType">Movement</label>
+<select id="mType"><option value="in">Stock in (+)</option><option value="out">Stock out (−)</option></select></div>
+<div><label for="mQty">Quantity *</label><input type="number" id="mQty" min="1" step="1" inputmode="numeric" placeholder="e.g. 10" required></div>
+</div>
+<label for="mNote">Note (optional)</label>
+<input type="text" id="mNote" maxlength="120" placeholder="e.g. New delivery from supplier, or sold at the shop" autocomplete="off">
+<div class="btn-row"><button type="submit" class="btn">Record movement</button></div>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="inv-h">
+<h2 id="inv-h">Inventory</h2>
+<div class="toolbar">
+<div class="grow"><label for="searchInput">Search by name or SKU</label><input type="search" id="searchInput" placeholder="Type a product name or SKU…" autocomplete="off"></div>
+<div><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="all">All categories</option></select></div>
+<div><label for="sortSelect">Sort by</label><select id="sortSelect">
+<option value="name-asc">Name (A–Z)</option>
+<option value="name-desc">Name (Z–A)</option>
+<option value="qty-asc">Quantity (low first)</option>
+<option value="qty-desc">Quantity (high first)</option>
+<option value="value-desc">Buy value (high first)</option>
+<option value="buy-desc">Buy price (high first)</option>
+<option value="sell-desc">Sell price (high first)</option>
+</select></div>
+</div>
+<p class="muted" id="countLine">0 product(s) shown · 0 total</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>SKU</th><th>Category</th><th class="num">Buy</th><th class="num">Sell</th><th class="num">Qty</th><th class="num">Buy value</th><th class="num">Sell value</th><th>Actions</th></tr></thead>
+<tbody id="productRows"></tbody>
+</table></div>
+</section>
+
+<section class="panel" aria-labelledby="log-h">
+<h2 id="log-h">Movement log</h2>
+<p class="sub" id="logCount">0 movement(s) recorded</p>
+<div id="logList"><p class="muted">No stock movements yet. Stock in or stock out to build the log.</p></div>
+<div class="btn-row"><button type="button" class="btn ghost small" id="clearLogBtn">Clear log</button></div>
+</section>
+
+<section class="panel" aria-labelledby="tools-h">
+<h2 id="tools-h">Reports &amp; data</h2>
+<p class="sub">Export a backup, print a stock report, or start over. Your data never leaves this browser.</p>
+<div class="btn-row">
+<button type="button" class="btn secondary" id="exportCsvBtn">Export CSV</button>
+<button type="button" class="btn secondary" id="exportJsonBtn">Export JSON backup</button>
+<label class="btn ghost" for="importFile">Import JSON…</label>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<button type="button" class="btn ghost" id="printBtn">Print stock report</button>
+</div>
+<div class="btn-row">
+<button type="button" class="btn ghost" id="sampleBtn">Load sample data</button>
+<button type="button" class="btn ghost" id="clearSampleBtn">Remove sample data</button>
+<button type="button" class="btn danger" id="clearAllBtn">Clear all data</button>
+</div>
+<p class="hint">Importing JSON replaces your current list — export a backup first if you want to keep it. CSV export is properly escaped, so names with commas or quotes stay intact.</p>
+</section>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+<div><h3>SP Stock Manager</h3><p>Track products, stock in and out, low-stock alerts and profit in Bangladeshi Taka — free, in your browser, with nothing uploaded anywhere.</p></div>
+<div><h3>Explore</h3><ul><li><a href="index.html">Stock manager</a></li><li><a href="features.html">Features</a></li><li><a href="how-to.html">How to use</a></li><li><a href="faq.html">FAQ</a></li><li><a href="developer.html">Developer</a></li></ul></div>
+<div><h3>Project</h3><ul><li><a href="https://github.com/spiamahmed69/sp-stock-manager">GitHub repository</a></li><li><a href="https://nlith-agency.netlify.app/">Nlith Agency</a></li><li><a href="https://spiamahmed69.github.io/sp-stock-manager/sitemap.xml">Sitemap</a></li></ul></div>
+</div>
+<p class="credit">Developed by SP Siam Ahmed — Full Stack Web Developer, CEO Nlith Agency. Project by Nlith Agency — <a href="https://nlith-agency.netlify.app/">https://nlith-agency.netlify.app/</a>. Part of the SP Siam Ahmed Projects collection. View the project on GitHub: <a href="https://github.com/spiamahmed69/sp-stock-manager">github.com/spiamahmed69/sp-stock-manager</a>.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/modules/stock.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
